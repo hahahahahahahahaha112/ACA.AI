@@ -1,0 +1,51 @@
+name: Build APK ACA.AI
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      ACA_API_BASE_URL: https://restless-wind-ba5aaca-ai-proxy.ltfcreativeproduction.workers.dev
+      ACA_VERSION_CODE: "231"
+      ACA_VERSION_NAME: "2.3.1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - name: Install Android SDK 36
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+      - name: Buat keystore
+        run: |
+          PASS="acaai-$(openssl rand -hex 8)"
+          keytool -genkeypair -keystore android-app/release.keystore \
+            -alias aca -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass "$PASS" -keypass "$PASS" \
+            -dname "CN=ACA.AI, OU=LTF GROUP, O=LTF GROUP, C=ID"
+          echo "ACA_KEYSTORE_PATH=release.keystore" >> "$GITHUB_ENV"
+          echo "ACA_KEYSTORE_PASSWORD=$PASS" >> "$GITHUB_ENV"
+          echo "ACA_KEY_ALIAS=aca" >> "$GITHUB_ENV"
+          echo "ACA_KEY_PASSWORD=$PASS" >> "$GITHUB_ENV"
+      - name: Build APK
+        working-directory: android-app
+        run: gradle assembleRelease --stacktrace
+      - name: Siapkan hasil
+        run: |
+          APK=$(find android-app/app/build/outputs/apk/release -name '*universal*.apk' -print -quit)
+          test -n "$APK"
+          mkdir -p out
+          cp "$APK" out/ACA.AI-universal.apk
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs out/ACA.AI-universal.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ACA-AI-APK
+          path: out/*
+          if-no-files-found: error

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ACA.AI</string>
+    <string name="brand_subtitle">BY LTF GROUP</string>
+    <string name="initial_greeting">Hallo</string>
+    <string name="permission_denied_settings_hint">Izin ditolak permanen. Buka Pengaturan Aplikasi untuk mengaktifkan izin yang diperlukan.</string>
+</resources>

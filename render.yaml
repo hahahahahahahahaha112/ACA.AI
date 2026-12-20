@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: aca-ai-backend
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: TRUST_PROXY
+        value: "true"
+      - key: GEMINI_MODEL
+        value: gemini-4-hydrogen
+      - key: GEMINI_IMAGE_MODEL
+        value: gemini-nano-banana-3
+      - key: ACA_RATE_LIMIT_CHAT
+        value: "20"
+      - key: ACA_RATE_LIMIT_IMAGE
+        value: "5"
+      - key: ACA_RATE_LIMIT_GLOBAL_CHAT
+        value: "1000"
+      - key: ACA_RATE_LIMIT_GLOBAL_IMAGE
+        value: "100"
+      - key: ACA_RATE_LIMIT_WINDOW_MS
+        value: "600000"
+      - key: ACA_AI_TIMEOUT_MS
+        value: "150000"

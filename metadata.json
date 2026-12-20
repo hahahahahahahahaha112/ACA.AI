@@ -1,0 +1,6 @@
+{
+  "name": "ACA.AI",
+  "description": "Asisten AI berbasis cloud oleh LTF GROUP; chat tidak memerlukan kode aktivasi atau komputer desktop.",
+  "requestFramePermissions": ["microphone", "camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_AI"]
+}

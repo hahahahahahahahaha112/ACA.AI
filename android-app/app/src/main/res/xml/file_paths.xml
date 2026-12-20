@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <cache-path name="shared_cache" path="exports/" />
+    <cache-path name="upload_cache" path="uploads/" />
+    <files-path name="internal_backups" path="backups/" />
+    <external-files-path name="media_exports" path="Pictures/ACA.AI/" />
+    <files-path name="legacy_media_exports" path="Pictures/ACA.AI/" />
+</paths>
